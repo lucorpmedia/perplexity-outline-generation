@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perplexity SEO Outline Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        .output-section {
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .output-header h2 {
+            color: #333;
+            font-size: 22px;
+        }
+        
+        .copy-button {
+            background-color: #2196F3;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .copy-button:hover {
+            background-color: #1976D2;
+        }
+        
+        .copy-button.copied {
+            background-color: #4CAF50;
+        }
+        
+        .prompt-output {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 20px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+        
+        .keyword-highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .output-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .copy-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Perplexity SEO Outline Generator</h1>
+        <p class="subtitle">Generate a complete SEO content outline for any keyword</p>
+        
+        <div class="input-group">
+            <label for="keyword">Enter your keyword:</label>
+            <input type="text" id="keyword" placeholder="e.g., digital marketing strategies" autofocus>
+        </div>
+        
+        <button onclick="generatePrompt()">Generate Outline Prompt</button>
+        
+        <div class="output-section" id="outputSection">
+            <div class="output-header">
+                <h2>Generated Prompt:</h2>
+                <button class="copy-button" onclick="copyToClipboard()">Copy to Clipboard</button>
+            </div>
+            <div class="prompt-output" id="promptOutput"></div>
+        </div>
+    </div>
+
+    <script>
+        const promptTemplate = `Act as an SEO expert and analyze the keyword "[KEYWORD]".
+First, provide:
+Target word count needed to rank #1 in Google for this keyword
+Then, create a complete page outline with elements in the exact order they should appear on the page:
+Page Structure (in sequential order):
+SEO Title
+SEO Meta Description
+Title (H1)
+Introduction section with primary H2
+Next H2 section
+Any H3 subsections under that H2
+Any H4 subsections under those H3s
+Continue with the next H2 section
+And so on...
+Please present the outline as a numbered list showing the flow from top to bottom of the page, not grouped by header type. Include:
+What each section should cover
+Key phrases to target in each header
+FAQ section placement and suggested questions
+Format like this:
+H1: [title]
+Meta Description: [description]
+Introduction (H2)
+H2: [second section title]
+H3: [subsection if needed]
+H2: [third section title] ...and so on in page order`;
+
+        function generatePrompt() {
+            const keywordInput = document.getElementById('keyword');
+            const keyword = keywordInput.value.trim();
+            
+            if (!keyword) {
+                alert('Please enter a keyword');
+                keywordInput.focus();
+                return;
+            }
+            
+            const generatedPrompt = promptTemplate.replace(/\[KEYWORD\]/g, keyword);
+            const highlightedPrompt = generatedPrompt.replace(
+                new RegExp(keyword, 'g'),
+                `<span class="keyword-highlight">${keyword}</span>`
+            );
+            
+            document.getElementById('promptOutput').innerHTML = highlightedPrompt;
+            document.getElementById('outputSection').style.display = 'block';
+            
+            // Reset copy button text
+            const copyButton = document.querySelector('.copy-button');
+            copyButton.textContent = 'Copy to Clipboard';
+            copyButton.classList.remove('copied');
+        }
+        
+        function copyToClipboard() {
+            const keywordInput = document.getElementById('keyword');
+            const keyword = keywordInput.value.trim();
+            const textToCopy = promptTemplate.replace(/\[KEYWORD\]/g, keyword);
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const copyButton = document.querySelector('.copy-button');
+                copyButton.textContent = 'Copied!';
+                copyButton.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyButton.textContent = 'Copy to Clipboard';
+                    copyButton.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy text. Please try selecting and copying manually.');
+            });
+        }
+        
+        // Allow Enter key to generate prompt
+        document.getElementById('keyword').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                generatePrompt();
+            }
+        });
+    </script>
+</body>
+</html>
