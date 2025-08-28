@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perplexity SEO Outline Generator</title>
+    <title>Cyberpunk SEO Outline Generator</title>
     <style>
         * {
             margin: 0;
@@ -12,143 +12,393 @@
         }
         
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background-color: #f5f5f5;
-            padding: 20px;
-            line-height: 1.6;
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated cyberpunk background */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse at top, #1a0033 0%, #000 70%),
+                radial-gradient(ellipse at bottom, #0a001a 0%, #000 70%);
+        }
+
+        /* Animated grid overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00ffff;
+            box-shadow: 0 0 10px #00ffff;
+            animation: float 15s infinite linear;
+        }
+
+        .particle:nth-child(odd) {
+            background: #ff00ff;
+            box-shadow: 0 0 10px #ff00ff;
+            animation-duration: 20s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
         }
         
         .container {
             max-width: 800px;
             margin: 0 auto;
-            background-color: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
         }
-        
-        h1 {
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 28px;
+
+        /* Glitch text effect */
+        .glitch {
+            font-size: 60px;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            color: #fff;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            animation: glitchText 2s infinite;
+        }
+
+        @keyframes glitchText {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 40px #00ffff;
+            }
+            25% {
+                text-shadow: 
+                    -2px 0 #ff00ff,
+                    2px 0 #00ffff,
+                    0 0 10px #ff00ff,
+                    0 0 20px #ff00ff;
+            }
+            50% {
+                text-shadow: 
+                    2px 0 #ff00ff,
+                    -2px 0 #00ffff,
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff;
+            }
         }
         
         .subtitle {
-            color: #666;
-            margin-bottom: 30px;
+            color: #00ffff;
+            margin-bottom: 40px;
             font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            opacity: 0.7;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
         }
         
-        .input-group {
-            margin-bottom: 25px;
+        .neon-box {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ffff;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 
+                inset 0 0 20px rgba(0, 255, 255, 0.2),
+                0 0 40px rgba(0, 255, 255, 0.4);
+            animation: neonPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes neonPulse {
+            0%, 100% {
+                box-shadow: 
+                    inset 0 0 20px rgba(0, 255, 255, 0.2),
+                    0 0 40px rgba(0, 255, 255, 0.4);
+            }
+            50% {
+                box-shadow: 
+                    inset 0 0 30px rgba(255, 0, 255, 0.3),
+                    0 0 60px rgba(255, 0, 255, 0.6);
+            }
         }
         
         label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #444;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #ff00ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
         }
         
         input[type="text"] {
             width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #ddd;
-            border-radius: 6px;
-            font-size: 16px;
-            transition: border-color 0.3s;
+            padding: 15px;
+            background: #000;
+            border: 2px solid #ff00ff;
+            color: #00ffff;
+            font-size: 18px;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
         }
         
         input[type="text"]:focus {
             outline: none;
-            border-color: #4CAF50;
+            border-color: #00ffff;
+            box-shadow: 
+                0 0 20px rgba(0, 255, 255, 0.8),
+                inset 0 0 20px rgba(0, 255, 255, 0.2);
         }
         
-        button {
-            background-color: #4CAF50;
-            color: white;
-            padding: 12px 30px;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.3s;
+        input[type="text"]::placeholder {
+            color: rgba(255, 0, 255, 0.4);
+        }
+        
+        /* Cyberpunk CTA Button */
+        .cyber-button {
             width: 100%;
+            padding: 20px;
+            margin-top: 20px;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff);
+            background-size: 200% 200%;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            animation: gradientShift 3s ease infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 75%, 90% 100%, 0 100%);
         }
-        
-        button:hover {
-            background-color: #45a049;
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .cyber-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.5s;
+        }
+
+        .cyber-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 10px 40px rgba(255, 0, 110, 0.8),
+                0 0 80px rgba(131, 56, 236, 0.6);
+        }
+
+        .cyber-button:hover::before {
+            left: 100%;
+        }
+
+        .cyber-button:active {
+            transform: translateY(0);
         }
         
         .output-section {
-            margin-top: 30px;
+            margin-top: 40px;
             display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
         
         .output-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
         }
         
         .output-header h2 {
-            color: #333;
-            font-size: 22px;
+            color: #00ffff;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
         }
         
         .copy-button {
-            background-color: #2196F3;
-            color: white;
-            padding: 8px 20px;
-            border: none;
-            border-radius: 4px;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #00ffff;
+            color: #00ffff;
             font-size: 14px;
+            font-weight: bold;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
         }
-        
+
+        .copy-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #00ffff;
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
         .copy-button:hover {
-            background-color: #1976D2;
+            color: #000;
+        }
+
+        .copy-button:hover::before {
+            left: 0;
         }
         
         .copy-button.copied {
-            background-color: #4CAF50;
+            background: #00ff00;
+            border-color: #00ff00;
+            color: #000;
         }
         
         .prompt-output {
-            background-color: #f8f9fa;
-            border: 1px solid #dee2e6;
-            border-radius: 6px;
-            padding: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid #ff00ff;
+            padding: 25px;
             white-space: pre-wrap;
-            font-family: 'Courier New', Courier, monospace;
+            font-family: 'Courier New', monospace;
             font-size: 14px;
-            line-height: 1.5;
+            line-height: 1.8;
             overflow-x: auto;
+            color: #00ff00;
+            box-shadow: 
+                inset 0 0 30px rgba(255, 0, 255, 0.2),
+                0 0 40px rgba(255, 0, 255, 0.3);
         }
         
         .keyword-highlight {
-            background-color: #fff3cd;
-            padding: 2px 4px;
-            border-radius: 3px;
+            background: linear-gradient(90deg, #ff00ff, #00ffff);
+            color: #000;
+            padding: 2px 8px;
             font-weight: bold;
+            animation: highlightFlash 2s ease-in-out infinite;
+        }
+
+        @keyframes highlightFlash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Neon corners */
+        .neon-box::before,
+        .neon-box::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00ffff;
+        }
+
+        .neon-box::before {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .neon-box::after {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
         }
         
         @media (max-width: 600px) {
-            .container {
-                padding: 20px;
-            }
-            
-            h1 {
-                font-size: 24px;
+            .glitch {
+                font-size: 40px;
             }
             
             .output-header {
                 flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
+                align-items: stretch;
             }
             
             .copy-button {
@@ -158,21 +408,34 @@
     </style>
 </head>
 <body>
+    <div class="cyber-bg"></div>
+    <div class="grid-overlay"></div>
+    <div class="particles">
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 8s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 10s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 12s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 14s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 16s;"></div>
+    </div>
+
     <div class="container">
-        <h1>Perplexity SEO Outline Generator</h1>
-        <p class="subtitle">Generate a complete SEO content outline for any keyword</p>
+        <h1 class="glitch">SEO MATRIX</h1>
+        <p class="subtitle">Neural Outline Generator v2.0</p>
         
-        <div class="input-group">
-            <label for="keyword">Enter your keyword:</label>
-            <input type="text" id="keyword" placeholder="e.g., digital marketing strategies" autofocus>
+        <div class="neon-box">
+            <label for="keyword">Enter Target Keyword:</label>
+            <input type="text" id="keyword" placeholder="input keyword here..." autofocus>
+            <button class="cyber-button" onclick="generatePrompt()">INITIALIZE SEQUENCE</button>
         </div>
-        
-        <button onclick="generatePrompt()">Generate Outline Prompt</button>
         
         <div class="output-section" id="outputSection">
             <div class="output-header">
-                <h2>Generated Prompt:</h2>
-                <button class="copy-button" onclick="copyToClipboard()">Copy to Clipboard</button>
+                <h2>Output Terminal:</h2>
+                <button class="copy-button" onclick="copyToClipboard()">Copy to Buffer</button>
             </div>
             <div class="prompt-output" id="promptOutput"></div>
         </div>
@@ -210,7 +473,7 @@ H2: [third section title] ...and so on in page order`;
             const keyword = keywordInput.value.trim();
             
             if (!keyword) {
-                alert('Please enter a keyword');
+                alert('ERROR: Keyword required to proceed');
                 keywordInput.focus();
                 return;
             }
@@ -224,9 +487,8 @@ H2: [third section title] ...and so on in page order`;
             document.getElementById('promptOutput').innerHTML = highlightedPrompt;
             document.getElementById('outputSection').style.display = 'block';
             
-            // Reset copy button text
             const copyButton = document.querySelector('.copy-button');
-            copyButton.textContent = 'Copy to Clipboard';
+            copyButton.textContent = 'Copy to Buffer';
             copyButton.classList.remove('copied');
         }
         
@@ -237,19 +499,18 @@ H2: [third section title] ...and so on in page order`;
             
             navigator.clipboard.writeText(textToCopy).then(() => {
                 const copyButton = document.querySelector('.copy-button');
-                copyButton.textContent = 'Copied!';
+                copyButton.textContent = 'COPIED!';
                 copyButton.classList.add('copied');
                 
                 setTimeout(() => {
-                    copyButton.textContent = 'Copy to Clipboard';
+                    copyButton.textContent = 'Copy to Buffer';
                     copyButton.classList.remove('copied');
                 }, 2000);
             }).catch(err => {
-                alert('Failed to copy text. Please try selecting and copying manually.');
+                alert('Copy failed - please copy manually');
             });
         }
         
-        // Allow Enter key to generate prompt
         document.getElementById('keyword').addEventListener('keypress', function(event) {
             if (event.key === 'Enter') {
                 generatePrompt();
